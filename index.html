@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PP Production Studio - Official Web</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle, #0a0a0a 0%, #000000 100%);
+            color: #ffffff;
+            overflow-x: hidden;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-template-rows: auto auto auto;
+            gap: 20px;
+            width: 90%;
+            max-width: 1200px;
+            padding: 20px;
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 242, 255, 0.1);
+        }
+
+        .hero {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 40px;
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            animation: flicker 2s infinite alternate;
+        }
+
+        .logo {
+            font-size: 4rem;
+            font-weight: 700;
+            color: #00F2FF;
+            text-shadow: 0 0 10px #00F2FF;
+            margin-bottom: 20px;
+        }
+
+        .clock-coords {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.2rem;
+            color: #00F2FF;
+        }
+
+        .dossier {
+            grid-column: 1 / 2;
+            padding: 20px;
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .dossier-text {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            white-space: pre-wrap;
+            overflow: hidden;
+            border-right: 2px solid #00F2FF;
+            animation: typing 4s steps(40, end), blink-caret 0.75s step-end infinite;
+        }
+
+        .terminal {
+            grid-column: 2 / -1;
+            padding: 20px;
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .terminal input {
+            width: 100%;
+            padding: 10px;
+            background: transparent;
+            border: none;
+            border-bottom: 2px solid #00F2FF;
+            color: #00F2FF;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1rem;
+            outline: none;
+            box-shadow: 0 0 10px #00F2FF;
+        }
+
+        .terminal label {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+            color: #00F2FF;
+        }
+
+        .laser-scan {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent, #00F2FF, transparent);
+            animation: scan 10s infinite;
+            pointer-events: none;
+        }
+
+        .particles {
+            position: absolute;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: #00F2FF;
+            border-radius: 50%;
+            opacity: 0.7;
+        }
+
+        @keyframes flicker {
+            0% { opacity: 1; }
+            100% { opacity: 0.8; }
+        }
+
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+        @keyframes blink-caret {
+            from, to { border-color: transparent; }
+            50% { border-color: #00F2FF; }
+        }
+
+        @keyframes scan {
+            0% { transform: translateX(-50%) translateY(-100%); }
+            50% { transform: translateX(-50%) translateY(0); }
+            100% { transform: translateX(-50%) translateY(100%); }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto;
+            }
+            .hero {
+                font-size: 2rem;
+            }
+            .logo {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="laser-scan"></div>
+    <div class="particles" id="particles"></div>
+    <div class="container">
+        <section class="hero">
+            <div class="logo">PP PRODUCTION STUDIO</div>
+            <div class="clock-coords" id="clock-coords">
+                UTC: <span id="utc-time"></span><br>
+                COORDS: <span id="coords"></span>
+            </div>
+        </section>
+        <section class="dossier">
+            <div class="dossier-text" id="dossier-text">
+CLASSIFIED DOSSIER: OPERATION SHADOW PROTOCOL
+
+Initiating secure transmission...
+
+Access granted to authorized personnel only.
+
+PP Production Studio specializes in cutting-edge technology development, covert operations, and high-stakes innovation.
+
+Our mission: To push the boundaries of possibility in a world shrouded in secrecy.
+
+End of transmission.
+            </div>
+        </section>
+        <section class="terminal">
+            <label for="auth-level">ENTER AUTHORIZATION LEVEL:</label>
+            <input type="text" id="auth-level" placeholder="e.g., ALPHA-7">
+        </section>
+    </div>
+
+    <script>
+        // Reloj UTC
+        function updateTime() {
+            const now = new Date();
+            const utcTime = now.toISOString().split('T')[1].split('.')[0];
+            document.getElementById('utc-time').textContent = utcTime;
+        }
+        setInterval(updateTime, 1000);
+        updateTime();
+
+        // Coordenadas dinámicas simuladas
+        function updateCoords() {
+            const lat = (Math.random() * 180 - 90).toFixed(4);
+            const lon = (Math.random() * 360 - 180).toFixed(4);
+            document.getElementById('coords').textContent = `${lat}, ${lon}`;
+        }
+        setInterval(updateCoords, 5000);
+        updateCoords();
+
+        // Partículas siguiendo el cursor
+        const particlesContainer = document.getElementById('particles');
+        let particles = [];
+
+        document.addEventListener('mousemove', (e) => {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = `${e.clientX}px`;
+            particle.style.top = `${e.clientY}px`;
+            particlesContainer.appendChild(particle);
+            particles.push(particle);
+
+            setTimeout(() => {
+                particle.remove();
+                particles.shift();
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
